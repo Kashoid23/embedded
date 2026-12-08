@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 
-void    Button_Init(void);
-uint8_t Button_WasPressed(void);   // 1 рівно один раз на кожне натискання, інакше 0
+void Button_Init(void);
+uint8_t Button_WasPressed(void);
 
 #endif /* BUTTON_H */
