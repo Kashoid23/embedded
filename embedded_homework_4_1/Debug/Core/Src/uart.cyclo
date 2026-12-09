@@ -1,0 +1,5 @@
+../Core/Src/uart.c:11:6:Uart_Init	2
+../Core/Src/uart.c:19:9:Uart_Receive	4
+../Core/Src/uart.c:38:19:Uart_Send	1
+../Core/Src/uart.c:43:6:HAL_UART_RxCpltCallback	1
+../Core/Src/uart.c:49:6:HAL_UART_ErrorCallback	1
