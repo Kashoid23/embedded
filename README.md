@@ -3,6 +3,7 @@
 
 | Project | Board | Components                                              | Framework | Tools | Description | Demo |
 |---|---|---------------------------------------------------------|---|---|---|---|
+| L 4.2 | STM32F411CEU6 | USB-TTL Serial Adapter (CH340), OLED SSD1306, Tiny RTC (DS1307 + AT24C32), BME280 | STM32 HAL | STM32CubeMX, STM32CubeIDE | I2C1 100 kHz (PB6 SCL / PB7 SDA) shared bus, address scanner 0x01–0x7F with HAL_I2C_IsDeviceReady, found addresses sent over USART1 115200: 0x3C OLED, 0x68 RTC, 0x50 EEPROM, 0x76 BME280 | - |
 | HW 4.1.2 | ESP32-S3 N16R8 | USB-TTL Serial Adapter (CH340), STM32F411CEU6           | ESP-IDF + FreeRTOS | PlatformIO, Hercules | ESP32 side of HW 4.1: UART1 115200 8N1 (GPIO17 TX / GPIO18 RX) link to STM32 USART2, 1-byte toggle command, BOOT button debounce (tick-based), onboard WS2812 RGB LED via led_strip (RMT) | - |
 | HW 4.1 | STM32F411CEU6 | USB-TTL Serial Adapter (CH340), ESP32-S3 N16R8          | STM32 HAL | STM32CubeMX, STM32CubeIDE, Hercules | Two UARTs: USART1 115200 ↔ PC terminal, USART2 115200 ↔ ESP32, interrupt-driven 1-byte receive (HAL_UART_Receive_IT + RxCpltCallback flag), button debounce, LED toggle command forwarding | - |
 | L 4.1 | STM32F411CEU6 | USB-TTL Serial Adapter (CH340)                          | STM32 HAL | STM32CubeMX, STM32CubeIDE | USART1 basics: blocking HAL_UART_Transmit/Receive, HAL_UART_Transmit_IT, TxCpltCallback flag + LED toggle, fixed-length packet receive with header byte check | - |
