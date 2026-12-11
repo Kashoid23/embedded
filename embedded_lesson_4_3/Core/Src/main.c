@@ -19,9 +19,16 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 
+#include <stdio.h>
+#include <string.h>
+
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "ssd1306/ssd1306.h"
+#include "ssd1306/ssd1306_tests.h"
+#include "ssd1306/ssd1306_fonts.h"
 
+#include "ds1307/ds1307_for_stm32_hal.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -59,7 +66,10 @@ static void MX_USART1_UART_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
+#define OLED_I2C_ADDR (3CU)
+#define EEPROM_I2C_ADDR (50U)
+#define RTC_I2C_ADDR (68U)
+#define BME_I2C_ADDR (76U)
 /* USER CODE END 0 */
 
 /**
@@ -99,18 +109,41 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  // {76}{3C}{50}{68}
-  for (uint8_t i=1; i<128; i++)
-  {
-	  HAL_StatusTypeDef ret = HAL_I2C_IsDeviceReady(&hi2c1, (uint16_t)(i << 1), 1, 5);
-	  if(ret == HAL_OK)
-	  {
-		  HAL_UART_Transmit(&huart1, &i, 1, 1000);
-		  HAL_UART_Transmit(&huart1, (uint8_t*)'\n', 1, 1000);
-	  }
-  }
+  ssd1306_Init();
+  DS1307_Init(&hi2c1);
+
+  // Example 1
+  // const unsigned char* buffer =ssd_1306_GetGarfield();
+
+  // Example 2
+  // const unsigned char* buffer = ssd_1306_GetBuffer();
+
+  // ssd1306_DrawBitmap(0,0,buffer,128,64,White);
+  // ssd1306_UpdateScreen();
+
   while (1)
   {
+	uint8_t sec = DS1307_GetSecond();
+	uint8_t min = DS1307_GetMinute();
+	uint8_t tz = DS1307_GetTimeZoneHour();
+	uint8_t utc_hour = DS1307_GetHour();
+	uint8_t hour = (uint8_t)((utc_hour + 24 + tz) % 24);
+
+	char s_time[9];
+
+	if (hour < 24 && min < 60 && sec < 60)
+	{
+	  snprintf(s_time, sizeof(s_time), "%02u:%02u:%02u",
+			   (unsigned int)hour,
+			   (unsigned int)min,
+			   (unsigned int)sec);
+
+	  ssd1306_SetCursor(8, 8);
+	  ssd1306_WriteString(s_time, Font_11x18, White);
+	  ssd1306_UpdateScreen();
+	}
+
+	HAL_Delay(1000);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

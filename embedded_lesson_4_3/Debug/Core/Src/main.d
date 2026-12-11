@@ -26,7 +26,10 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_i2c_ex.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h \
- ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h
+ ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h \
+ ../Core/Src/ssd1306/ssd1306.h ../Core/Src/ssd1306/ssd1306_conf.h \
+ ../Core/Src/ssd1306/ssd1306_tests.h ../Core/Src/ssd1306/ssd1306_fonts.h \
+ ../Core/Src/ssd1306/ssd1306.h ../Core/Src/ds1307/ds1307_for_stm32_hal.h
 ../Core/Inc/main.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:
 ../Core/Inc/stm32f4xx_hal_conf.h:
@@ -56,3 +59,9 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h:
+../Core/Src/ssd1306/ssd1306.h:
+../Core/Src/ssd1306/ssd1306_conf.h:
+../Core/Src/ssd1306/ssd1306_tests.h:
+../Core/Src/ssd1306/ssd1306_fonts.h:
+../Core/Src/ssd1306/ssd1306.h:
+../Core/Src/ds1307/ds1307_for_stm32_hal.h:
