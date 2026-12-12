@@ -4,6 +4,6 @@
 #include "rtc.h"
 
 void OLED_Init(void);
-void OLED_Update(RTCDateTime date_time, uint32_t temperature);
+void OLED_Update(RTCDateTime date_time, int32_t temperature);
 
 #endif /* OLED_H */

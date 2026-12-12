@@ -39,7 +39,7 @@ static void draw_time(RTCDateTime date_time)
     ssd1306_WriteString(buf, Font_11x18, White);
 }
 
-static void draw_temperature(uint32_t temperature)
+static void draw_temperature(int32_t temperature)
 {
     char buf[12];
 
@@ -72,7 +72,7 @@ static void draw_progress(RTCDateTime date_time)
 // 25.0°C                        ← температура
 // [████████████████████████]    ← прогресбар секунд
 
-void OLED_Update(RTCDateTime date_time, uint32_t temperature)
+void OLED_Update(RTCDateTime date_time, int32_t temperature)
 {
 	ssd1306_Fill(Black);
 	draw_date(date_time);

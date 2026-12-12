@@ -33,13 +33,13 @@ void BME_Init(void)
 	}
 }
 
-uint32_t BME_Read(void)
+int32_t BME_Read(void)
 {
 	if (bme_ready)
 	{
 		BME280Calculation(&BME280);
 
-		return (uint32_t)(BME280.Temperature * 10.0f);
+		return (int32_t)(BME280.Temperature * 10.0f);
 	}
 
 	return BME_NO_DATA;
