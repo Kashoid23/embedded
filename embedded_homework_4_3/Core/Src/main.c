@@ -18,9 +18,12 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "rtc.h"
+#include "oled.h"
+#include "bme.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -93,7 +96,12 @@ int main(void)
   MX_I2C1_Init();
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
+  OLED_Init();
+  RTC_Init();
+  BME_Init();
 
+  uint32_t last_poll_ms = 0;
+  uint8_t  last_second  = 0xFF; // nothing displayed
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -103,6 +111,17 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+	  if (HAL_GetTick() - last_poll_ms >= 100)
+	  {
+		  last_poll_ms = HAL_GetTick();
+
+		  RTCDateTime now = RTC_Read();
+		  if (now.second != last_second) {
+			  last_second = now.second;
+			  uint32_t temperature = BME_Read();
+			  OLED_Update(now, temperature);
+		  }
+	  }
   }
   /* USER CODE END 3 */
 }
