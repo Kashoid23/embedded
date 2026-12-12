@@ -1,0 +1,4 @@
+../Core/Src/rtc.c:12:13:rtc_check_status	1
+../Core/Src/rtc.c:17:13:rtc_reset	1
+../Core/Src/rtc.c:28:6:RTC_Init	2
+../Core/Src/rtc.c:41:13:RTC_Read	2

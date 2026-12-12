@@ -1,0 +1,3 @@
+../Core/Src/bme.c:8:13:bme_check_status	4
+../Core/Src/bme.c:14:6:BME_Init	2
+../Core/Src/bme.c:36:10:BME_Read	2

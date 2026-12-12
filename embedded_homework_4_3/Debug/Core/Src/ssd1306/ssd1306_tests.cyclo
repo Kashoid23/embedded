@@ -1,0 +1,16 @@
+../Core/Src/ssd1306/ssd1306_tests.c:78:22:ssd_1306_GetGarfield	1
+../Core/Src/ssd1306/ssd1306_tests.c:85:22:ssd_1306_GetBuffer	1
+../Core/Src/ssd1306/ssd1306_tests.c:129:6:ssd1306_TestBorder	9
+../Core/Src/ssd1306/ssd1306_tests.c:155:6:ssd1306_TestFonts1	1
+../Core/Src/ssd1306/ssd1306_tests.c:188:6:ssd1306_TestFonts2	1
+../Core/Src/ssd1306/ssd1306_tests.c:213:6:ssd1306_TestFonts3	1
+../Core/Src/ssd1306/ssd1306_tests.c:233:6:ssd1306_TestFPS	2
+../Core/Src/ssd1306/ssd1306_tests.c:271:6:ssd1306_TestLine	1
+../Core/Src/ssd1306/ssd1306_tests.c:279:6:ssd1306_TestRectangle	2
+../Core/Src/ssd1306/ssd1306_tests.c:289:6:ssd1306_TestRectangleFill	1
+../Core/Src/ssd1306/ssd1306_tests.c:297:6:ssd1306_TestRectangleInvert	1
+../Core/Src/ssd1306/ssd1306_tests.c:321:6:ssd1306_TestCircle	3
+../Core/Src/ssd1306/ssd1306_tests.c:336:6:ssd1306_TestArc	1
+../Core/Src/ssd1306/ssd1306_tests.c:343:6:ssd1306_TestPolyline	1
+../Core/Src/ssd1306/ssd1306_tests.c:360:6:ssd1306_TestDrawBitmap	1
+../Core/Src/ssd1306/ssd1306_tests.c:375:6:ssd1306_TestAll	1

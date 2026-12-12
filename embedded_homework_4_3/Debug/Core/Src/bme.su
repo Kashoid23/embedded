@@ -1,0 +1,3 @@
+../Core/Src/bme.c:8:13:bme_check_status	32	static
+../Core/Src/bme.c:14:6:BME_Init	16	static
+../Core/Src/bme.c:36:10:BME_Read	8	static
