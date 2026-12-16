@@ -1,0 +1,7 @@
+../Core/Src/spi.c:17:16:checksum	1
+../Core/Src/spi.c:21:13:make_response	1
+../Core/Src/spi.c:30:13:arm_next	2
+../Core/Src/spi.c:41:6:spi_lab_start	1
+../Core/Src/spi.c:47:6:spi_lab_poll	7
+../Core/Src/spi.c:67:6:HAL_SPI_TxRxCpltCallback	2
+../Core/Src/spi.c:73:6:HAL_SPI_ErrorCallback	2
