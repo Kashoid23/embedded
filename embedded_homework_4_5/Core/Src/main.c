@@ -21,7 +21,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include <string.h>
+#include <stdbool.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -31,7 +32,15 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-
+#define FRAME_LEN 8 // [0] marker [1] command [2] sequence number [3][4][5][6] data [7] checksum
+#define MAGIC_REQ 0xA5
+#define MAGIC_RSP 0x5A
+#define CMD_EXCHANGE 0x01
+#define CMD_GET_DATA 0x02
+#define DUMMY_MASTER 0xFF
+#define SPI_TIMEOUT_MS 100
+#define SLAVE_GAP_MS 10
+#define CYCLE_DELAY_MS 500
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -43,7 +52,15 @@
 SPI_HandleTypeDef hspi1;
 
 /* USER CODE BEGIN PV */
+uint8_t tx_frame[FRAME_LEN];
+uint8_t rx_frame[FRAME_LEN];
+uint8_t seq = 0;
 
+uint32_t master_counter = 0;
+uint32_t rx_slave_counter = 0;
+uint32_t rx_slave_uptime = 0;
+uint32_t ok_count = 0;
+uint32_t error_count = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -56,7 +73,53 @@ static void MX_SPI1_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+static uint8_t checksum(const uint8_t frame[])
+{
+	uint8_t sum = 0;
+	for (uint8_t i = 0; i < FRAME_LEN - 1; i++)
+	{
+		sum ^= frame[i];
+	}
+	return sum;
+}
 
+// num > byte (big-endian)
+static void put_u32(uint8_t frame[], uint32_t value)
+{
+	frame[3] = (uint8_t)(value >> 24);
+	frame[4] = (uint8_t)(value >> 16);
+	frame[5] = (uint8_t)(value >> 8);
+	frame[6] = (uint8_t)(value);
+}
+
+// byte > num (big-endian)
+static uint32_t get_u32(const uint8_t frame[])
+{
+	return ((uint32_t)frame[3] << 24) | ((uint32_t)frame[4] << 16) | ((uint32_t)frame[5] << 8) | ((uint32_t)frame[6]);
+}
+
+static void build_frame(uint8_t frame[], uint8_t magic, uint8_t cmd, uint8_t frame_seq, uint32_t value)
+{
+	frame[0] = magic;
+	frame[1] = cmd;
+	frame[2] = frame_seq;
+	put_u32(frame, value);
+	frame[7] = checksum(frame);
+}
+
+static bool frame_valid(const uint8_t frame[], uint8_t magic)
+{
+	return frame[0] == magic && frame[7] == checksum(frame);
+}
+
+static HAL_StatusTypeDef spi_transfer(const uint8_t tx[], uint8_t rx[])
+{
+    HAL_Delay(SLAVE_GAP_MS);
+    HAL_GPIO_WritePin(SPI_CS_GPIO_Port, SPI_CS_Pin, GPIO_PIN_RESET);
+    HAL_StatusTypeDef status = HAL_SPI_TransmitReceive(&hspi1, (uint8_t *)tx, rx, FRAME_LEN, SPI_TIMEOUT_MS);
+    HAL_GPIO_WritePin(SPI_CS_GPIO_Port, SPI_CS_Pin, GPIO_PIN_SET);
+    return status;
+}
 /* USER CODE END 0 */
 
 /**
@@ -100,6 +163,53 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+	    // 1: EXCHANGE
+	    build_frame(tx_frame, MAGIC_REQ, CMD_EXCHANGE, seq, master_counter);
+	    memset(rx_frame, 0, FRAME_LEN);
+
+	    if (spi_transfer(tx_frame, rx_frame) == HAL_OK &&
+	        frame_valid(rx_frame, MAGIC_RSP) &&
+	        rx_frame[1] == CMD_EXCHANGE)
+	    {
+	        rx_slave_counter = get_u32(rx_frame);
+	        ok_count++;
+	    }
+	    else
+	    {
+	        error_count++;
+	    }
+	    master_counter++;
+	    HAL_Delay(CYCLE_DELAY_MS);
+
+	    // 2: GET_DATA
+	    // Transaction 1
+	    build_frame(tx_frame, MAGIC_REQ, CMD_GET_DATA, seq, 0);
+	    memset(rx_frame, 0, FRAME_LEN);
+	    HAL_StatusTypeDef st = spi_transfer(tx_frame, rx_frame);
+
+	    if (st == HAL_OK)
+	    {
+	        // Transaction 2
+	        memset(tx_frame, DUMMY_MASTER, FRAME_LEN);
+	        memset(rx_frame, 0, FRAME_LEN);
+	        st = spi_transfer(tx_frame, rx_frame);
+	    }
+
+	    if (st == HAL_OK &&
+	        frame_valid(rx_frame, MAGIC_RSP) &&
+	        rx_frame[1] == CMD_GET_DATA &&
+	        rx_frame[2] == seq)
+	    {
+	        rx_slave_uptime = get_u32(rx_frame);
+	        ok_count++;
+	    }
+	    else
+	    {
+	        error_count++;
+	    }
+
+	    seq++; // 255 → 0
+	    HAL_Delay(CYCLE_DELAY_MS);
   }
   /* USER CODE END 3 */
 }
@@ -168,7 +278,7 @@ static void MX_SPI1_Init(void)
   hspi1.Init.CLKPolarity = SPI_POLARITY_LOW;
   hspi1.Init.CLKPhase = SPI_PHASE_1EDGE;
   hspi1.Init.NSS = SPI_NSS_SOFT;
-  hspi1.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_2;
+  hspi1.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_64;
   hspi1.Init.FirstBit = SPI_FIRSTBIT_MSB;
   hspi1.Init.TIMode = SPI_TIMODE_DISABLE;
   hspi1.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
