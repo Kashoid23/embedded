@@ -1,0 +1,4 @@
+../Core/Src/uart_dma.c:9:6:UartDma_IsBusy	4	static
+../Core/Src/uart_dma.c:14:19:UartDma_Send	24	static
+../Core/Src/uart_dma.c:43:6:HAL_UART_TxCpltCallback	16	static
+../Core/Src/uart_dma.c:51:6:HAL_UART_ErrorCallback	16	static
