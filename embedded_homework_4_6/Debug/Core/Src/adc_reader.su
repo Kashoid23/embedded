@@ -1,0 +1,10 @@
+../Core/Src/adc_reader.c:17:17:RawToMillivolts	16	static
+../Core/Src/adc_reader.c:22:13:AverageHalf	32	static
+../Core/Src/adc_reader.c:42:19:AdcReader_Start	16	static
+../Core/Src/adc_reader.c:56:6:AdcReader_Process	16	static
+../Core/Src/adc_reader.c:77:17:AdcReader_GetPot	16	static
+../Core/Src/adc_reader.c:82:17:AdcReader_GetLdr	16	static
+../Core/Src/adc_reader.c:87:6:AdcReader_HasError	4	static
+../Core/Src/adc_reader.c:92:6:HAL_ADC_ConvHalfCpltCallback	16	static
+../Core/Src/adc_reader.c:100:6:HAL_ADC_ConvCpltCallback	16	static
+../Core/Src/adc_reader.c:108:6:HAL_ADC_ErrorCallback	16	static
